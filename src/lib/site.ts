@@ -6,7 +6,7 @@ export const siteConfig = {
   domain: "https://weather-daily-look.web.app",
   playStoreUrl: "#",
   appStoreUrl: "#",
-  contactEmail: "crewoongcrewoong@gmail.com",
+  contactEmail: "mazecubestudio@gmail.com",
   privacyEffectiveDate: "2026-11-06",
   termsEffectiveDate: "2026-03-10",
 } as const;
