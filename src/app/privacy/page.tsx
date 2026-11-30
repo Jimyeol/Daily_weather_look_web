@@ -11,14 +11,20 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="document-shell">
-      <Link href="/" className="text-link">
-        홈으로
-      </Link>
+      <p className="document-nav">
+        <Link href="/" className="text-link">
+          홈으로
+        </Link>
+        {" · "}
+        <Link href="/privacy/en" className="text-link" hrefLang="en">
+          English
+        </Link>
+      </p>
       <h1>개인정보처리방침</h1>
       <p>
         {siteConfig.appNameKo}는 위치 기반 날씨 조회, 코디 추천, 사진 옷장,
-        위젯 표시, 지역 검색, 날씨 알림, 이용 통계 및 오류 분석을 위해 아래
-        정보를 처리합니다. 현재 앱에서는 광고 표시와 AdMob 초기화가 비활성화되어
+        여행 날씨와 공유, 위젯 표시, 지역 검색, 날씨 알림, 이용 통계 및 오류
+        분석을 위해 아래 정보를 처리합니다. 현재 앱에서는 광고 표시와 AdMob 초기화가 비활성화되어
         있습니다.
       </p>
       <section>
@@ -129,7 +135,9 @@ export default function PrivacyPage() {
           변환한 예보 격자값을, Open-Meteo에는 소수점 네 자리의 위도·경도를
           전송하여 날씨·자외선을 조회합니다. 한국 밖의 위치나 해외 여행지는
           기상청 예보가 없으므로 Open-Meteo에 위도·경도를 보내 예보를 받고,
-          해외 지역을 검색하면 입력한 검색어를 Open-Meteo 지역 검색에
+          해외 지역을 검색하면 입력한 검색어와 앱 언어 코드를 Open-Meteo 지역
+          검색에 보냅니다. 한국 밖에 사는 사용자가 여행 탭에서 자기 나라의
+          여행지를 찾을 때도 검색어와 나라 코드를 Open-Meteo 지역 검색에
           보냅니다. 미세먼지는 가장 가까운 측정소의
           값을 쓰기 위해 소수점 네 자리의 위도·경도를 Kakao Local의 좌표계
           변환 API에 보내 측정소 검색용 좌표(TM)로 바꾸고, 그 좌표를
@@ -195,7 +203,16 @@ export default function PrivacyPage() {
           같은 사용 여부만 기록되고 사진이나 옷의 이름·색 등 내용은 포함되지
           않습니다.
         </p>
-        <h3>4) 자동 수집되는 정보</h3>
+        <h3>4) 여행 날씨 공유</h3>
+        <p>
+          여행 날씨 결과를 공유하면 날씨 카드 이미지 또는 텍스트를 기기 안에서
+          만들어 앱의 임시 폴더에 저장한 뒤 운영체제의 공유 창에 넘깁니다.
+          받는 곳은 사용자가 공유 창에서 직접 고르며, 운영자 서버로 보내지
+          않습니다. 이미지를 사진 앨범에 저장하는 경우에만 운영체제가 사진
+          추가 권한을 요청합니다. 공유한 내용(여행지, 날짜, 날씨)은 받는
+          앱과 사람의 정책에 따라 처리됩니다.
+        </p>
+        <h3>5) 자동 수집되는 정보</h3>
         <ul className="document-list">
           <li>
             Firebase Analytics: 앱 실행·화면 조회·세션 등 이용 정보, 앱·기기·
@@ -234,6 +251,7 @@ export default function PrivacyPage() {
           <li>옷 사진 정리(배경 지우기), 옷 종류·색·무늬 인식, 내 옷으로 코디 추천</li>
           <li>업데이트 안내와 공지사항 표시</li>
           <li>앱 설정 유지와 사용자 맞춤 추천</li>
+          <li>여행 기간 날씨 조회, 캐리어 짐 목록, 여행 날씨 공유</li>
           <li>앱 성능 개선, 오류 분석, 안정성 확보</li>
         </ul>
       </section>
@@ -394,7 +412,10 @@ export default function PrivacyPage() {
               </tr>
               <tr>
                 <td>Open-Meteo</td>
-                <td>좌표를 통한 자외선·과거 기온·해외 날씨 조회, 해외 지역 검색</td>
+                <td>
+                  좌표를 통한 자외선·과거 기온·해외 날씨 조회, 검색어·앱 언어
+                  코드를 통한 해외 지역 검색
+                </td>
                 <td>
                   <a
                     className="text-link"
@@ -472,7 +493,35 @@ export default function PrivacyPage() {
         </ul>
       </section>
       <section>
-        <h2>6. 추가 고지</h2>
+        <h2>6. 한국 밖 이용자(유럽연합·영국 등)</h2>
+        <ul className="document-list">
+          <li>
+            처리 근거: 위치정보, 카메라·사진 처리는 사용자가 권한을 허용한
+            경우(동의)와 사용자가 요청한 기능 제공을 위해 처리합니다. 이용
+            통계와 오류 분석은 앱의 안정성과 품질을 지키기 위한 정당한 이익에
+            근거합니다. 로컬 설정은 기능 제공을 위해 기기 안에만 저장합니다.
+          </li>
+          <li>
+            국외 이전: 운영자는 대한민국에 있으며, 위에 적은 외부 서비스
+            (Google Firebase, Open-Meteo, Kakao, GitHub, 운영체제 제공자 등)는
+            사용자가 사는 나라 밖에서 정보를 처리할 수 있습니다. 각 제공자는
+            자체 정책과 표준계약조항 등 적용 가능한 보호 수단에 따라 정보를
+            처리합니다.
+          </li>
+          <li>
+            권리: 사용자는 관련 법령에 따라 자신의 정보에 대한 열람, 정정,
+            삭제, 처리 제한, 이의 제기, 이동을 요청할 수 있고, 동의에 근거한
+            처리는 언제든 철회할 수 있습니다(예: 기기 설정에서 위치·사진 권한
+            해제). 운영자는 계정이나 서버 데이터베이스를 두지 않아 사용자를
+            식별할 수 있는 정보를 직접 보관하지 않으며, Firebase 등 외부 SDK
+            데이터에 관한 요청은 앱 인스턴스 식별 정보를 함께 보내 주시면 확인을
+            돕겠습니다. 거주 국가의 개인정보 감독기관에 민원을 낼 권리도
+            있습니다.
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>7. 추가 고지</h2>
         <div className="summary-card">
           <dl>
             <div>
@@ -481,7 +530,10 @@ export default function PrivacyPage() {
             </div>
             <div>
               <dt>아동 대상 여부</dt>
-              <dd>본 앱은 만 14세 미만 아동을 주요 대상으로 하지 않습니다.</dd>
+              <dd>
+                본 앱은 만 14세 미만 아동(한국 밖에서는 거주 국가에서 부모
+                동의가 필요한 나이 미만의 아동)을 주요 대상으로 하지 않습니다.
+              </dd>
             </div>
             <div>
               <dt>시행일</dt>

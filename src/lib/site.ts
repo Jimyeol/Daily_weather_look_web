@@ -1,13 +1,15 @@
 export const siteConfig = {
   appNameKo: "이날씨엔뭐입지",
   appNameEn: "Daily Weather Look",
+  // Store name outside Korea.
+  appNameGlobal: "What to Wear Today",
   description:
     "오늘 뭐 입지? 실시간 기온과 체감온도에 딱 맞는 최적의 코디를 추천해 드려요!",
   domain: "https://weather-daily-look.web.app",
   playStoreUrl: "#",
   appStoreUrl: "#",
   contactEmail: "mazecubestudio@gmail.com",
-  privacyEffectiveDate: "2026-11-06",
+  privacyEffectiveDate: "2026-11-30",
   termsEffectiveDate: "2026-03-10",
 } as const;
 

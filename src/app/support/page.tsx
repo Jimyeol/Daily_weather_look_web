@@ -64,9 +64,15 @@ export const metadata: Metadata = {
 export default function SupportPage() {
   return (
     <main className="document-shell">
-      <Link href="/" className="text-link">
-        홈으로
-      </Link>
+      <p>
+        <Link href="/" className="text-link">
+          홈으로
+        </Link>
+        {" · "}
+        <Link href="/support/en" className="text-link" hrefLang="en">
+          English
+        </Link>
+      </p>
       <h1>이날씨엔뭐입지 고객지원</h1>
       <p>
         {siteConfig.appNameKo} 이용 중 불편을 겪으셨거나 궁금한 점이 있다면 아래

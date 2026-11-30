@@ -11,9 +11,15 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <main className="document-shell">
-      <Link href="/" className="text-link">
-        홈으로
-      </Link>
+      <p>
+        <Link href="/" className="text-link">
+          홈으로
+        </Link>
+        {" · "}
+        <Link href="/terms/en" className="text-link" hrefLang="en">
+          English
+        </Link>
+      </p>
       <h1>이용약관</h1>
       <p>
         본 약관은 {siteConfig.appNameKo} 이용과 관련하여 서비스 제공 조건,
