@@ -9,7 +9,7 @@ export const siteConfig = {
   playStoreUrl: "#",
   appStoreUrl: "#",
   contactEmail: "mazecubestudio@gmail.com",
-  privacyEffectiveDate: "2026-11-30",
+  privacyEffectiveDate: "2026-12-26",
   termsEffectiveDate: "2026-03-10",
 } as const;
 

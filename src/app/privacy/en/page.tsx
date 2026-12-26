@@ -32,7 +32,7 @@ const services = [
   },
   {
     name: "Open-Meteo",
-    use: "Weather outside Korea, UV and past temperatures from coordinates; place search from your search words and the app language",
+    use: "Weather outside Korea, UV and past weather (including the day a weather photo was taken) from coordinates; place search from your search words and the app language",
     href: "https://open-meteo.com/en/terms#privacy",
   },
   {
@@ -68,7 +68,7 @@ export default function PrivacyEnPage() {
       <p>
         {siteConfig.appNameGlobal} ({siteConfig.appNameKo}) processes the
         information below to show weather for your location, recommend outfits,
-        keep your photo wardrobe, plan trips and share trip weather, show home
+        keep your photo wardrobe and weather photos, plan trips and share trip weather, show home
         screen widgets, search places, send weather notifications, and analyse
         usage and errors. Ads and AdMob are currently turned off in the app.
         This English text is a translation; if it differs from the Korean
@@ -140,6 +140,30 @@ export default function PrivacyEnPage() {
             </dl>
           </article>
           <article className="summary-card">
+            <h3>Weather photos</h3>
+            <dl>
+              <div>
+                <dt>What</dt>
+                <dd>
+                  Photos you take or pick from your library, the date and place they
+                  were taken, that day&apos;s weather and how your outfit felt
+                </dd>
+              </div>
+              <div>
+                <dt>Why</dt>
+                <dd>Weather album, finding that day&apos;s weather, showing photos again in similar weather, sharing</dd>
+              </div>
+              <div>
+                <dt>Where</dt>
+                <dd>
+                  Your device. Only the date and coordinates go to Open-Meteo and
+                  your OS geocoding to find the weather and area name (photos are
+                  not sent)
+                </dd>
+              </div>
+            </dl>
+          </article>
+          <article className="summary-card">
             <h3>Errors and statistics</h3>
             <dl>
               <div>
@@ -205,7 +229,8 @@ export default function PrivacyEnPage() {
         </p>
         <h3>3) Clothing photos and garment recognition</h3>
         <p>
-          Camera and photo access is requested only when you add a garment.
+          In the wardrobe, camera and photo access is requested only when you add
+          a garment.
           Background removal runs on your device (Apple Vision on iOS, ML Kit
           on-device processing through Google Play services on Android), and
           garment type, colour and pattern recognition also run on your device.
@@ -222,7 +247,39 @@ export default function PrivacyEnPage() {
           changed through Firebase Remote Config. You can decline and still use
           the wardrobe by choosing garment types yourself.
         </p>
-        <h3>4) Sharing trip weather</h3>
+        <h3>4) Weather photos</h3>
+        <p>
+          For weather photos, access is requested only when you take a weather
+          photo or pick one from your library. Saved photos, with the date,
+          that day&apos;s weather, the area name, the style and your answer about
+          how the outfit felt, are kept in your device storage; photos are not
+          sent to us or to any outside service. A saved photo file may still
+          contain the date and location that were in the original. Weather
+          photo files are left out of Android&apos;s automatic cloud backup; on
+          iPhone they may be included in device backups you have turned on,
+          such as iCloud Backup.
+        </p>
+        <p>
+          For a photo picked from your library, the app reads the date and
+          location written in the file on your device. If there is no
+          location, the place you were viewing in the app is used, and you can
+          also choose the date and place yourself. To find that day&apos;s weather,
+          the date and the latitude and longitude rounded to two decimals
+          (about 1 km) are sent to Open-Meteo. To show the area name, the
+          coordinates written in the photo are passed to your operating
+          system&apos;s geocoding service. The photo itself is not sent.
+        </p>
+        <p>
+          When you share a weather photo, a new image with the weather on it is
+          made on your device and handed to your operating system&apos;s share
+          sheet. The coordinates are not written into that image file. What can
+          be seen in it (you, the date, the weather, the area name) is then
+          handled under the policies of the app and people you share it with.
+          Statistics only record usage such as whether the camera or the
+          library was used and which style was chosen, never the photo, when or
+          where it was taken, or its weather.
+        </p>
+        <h3>5) Sharing trip weather</h3>
         <p>
           When you share trip weather, the weather card image or text is made
           on your device, saved in the app&apos;s temporary folder and handed to
@@ -232,7 +289,7 @@ export default function PrivacyEnPage() {
           dates, weather) is then handled under the policies of the app and
           people you share it with.
         </p>
-        <h3>5) Information collected automatically</h3>
+        <h3>6) Information collected automatically</h3>
         <ul className="document-list">
           <li>
             Firebase Analytics: app opens, screen views, sessions and other
@@ -268,6 +325,7 @@ export default function PrivacyEnPage() {
           <li>Recommending times for walks, runs, hikes and other activities</li>
           <li>Temperature-based outfit recommendations and widgets</li>
           <li>Organising clothing photos, recognising garments and building outfits from your own clothes</li>
+          <li>Keeping weather photos, finding that day&apos;s weather, showing them again in similar weather and sharing them</li>
           <li>Trip weather by day, packing lists and sharing trip weather</li>
           <li>Showing update notices and announcements</li>
           <li>Keeping your settings and personalising recommendations</li>
@@ -280,7 +338,7 @@ export default function PrivacyEnPage() {
         <ul className="document-list">
           <li>
             Saved and recent places, settings, wardrobe data and photos, saved
-            outfits, trip drafts, packing ticks and the downloaded model are
+            outfits, weather photos with their date, weather and area name, trip drafts, packing ticks and the downloaded model are
             stored on your device. Widget data is also kept in the widget&apos;s
             shared storage, and weather results are cached for quick and
             offline display.
@@ -327,7 +385,7 @@ export default function PrivacyEnPage() {
               ))}
               <tr>
                 <td>Operating system geocoding (Apple, Google)</td>
-                <td>Address and place names from search words or coordinates</td>
+                <td>Address and place names from search words or coordinates (including where a weather photo was taken)</td>
                 <td>
                   <a className="text-link" href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">
                     Apple
@@ -347,7 +405,7 @@ export default function PrivacyEnPage() {
         <h2>5. Your choices</h2>
         <ul className="document-list">
           <li>Change or withdraw location, camera and photo permissions in your device settings at any time; you can also use place search instead of your location.</li>
-          <li>Edit or delete saved places, recent searches, custom wardrobe items, clothing photos, saved outfits, calendar records and trip data in the app.</li>
+          <li>Edit or delete saved places, recent searches, custom wardrobe items, clothing photos, saved outfits, calendar records and trip data in the app. Weather photos can be deleted in the weather album.</li>
           <li>You can decline the garment recognition model download.</li>
           <li>Manage advertising identifiers in your OS settings. Uninstalling the app or clearing its data removes local data; backups and widget storage follow your OS.</li>
           <li>
